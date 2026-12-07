@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boarded Class | Dashboard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="app-page">
+<div class="dashboard">
+<aside class="sidebar">
+<a class="app-brand" href="/dashboard"><span class="brand-symbol">b.</span><span><strong>BOARDED CLASS STUDY DASHBOARD</strong><small>YOUR STUDY SPACE</small></span></a>
+<p class="sidebar-heading">WORKSPACE</p>
+<nav>
+<a class="active" href="/dashboard"><span>⌂</span>Dashboard</a>
+<a href="/profile"><span>♙</span>Student Profile</a>
+<a href="/planner"><span>▤</span>Study Planner</a>
+<a href="/revision"><span>◷</span>Revision Mode</a>
+<a href="/practice"><span>✎</span>Practice Mode</a>
+<a href="/lectures"><span>⌕</span>Lecture Finder</a>
+</nav>
+<div class="sidebar-bottom"><div class="sidebar-quote">“Small steps every day lead to big results.”</div><div class="sidebar-user"><span class="user-avatar">{{ student.name[0]|upper if student else "S" }}</span><span><strong>{{ student.name if student else "Your study space" }}</strong><small>STUDENT</small></span></div></div>
+</aside>
+<main class="main-content">
+<header class="topbar"><div><p class="topbar-kicker">YOUR WORKSPACE</p><h1>Dashboard</h1><p class="topbar-subtitle">A little progress each day adds up.</p></div><a class="topbar-profile" href="/profile"><span class="profile-icon">{{ student.name[0]|upper if student else "S" }}</span><span>My profile ↗</span></a></header>
+<section class="welcome-card"><div class="welcome-copy"><p class="welcome-label">✦ &nbsp;A FRESH START, EVERY DAY</p><h2>{{ "Welcome back, " + student.name + "!" if student else "Ready to make today count?" }}</h2><p>Plan your learning. Track your progress. Keep moving forward.</p><a class="welcome-action" href="/planner">Plan a study session <span>→</span></a></div><div class="welcome-art"><div class="art-orbit"></div><div class="art-book">✧</div><span class="art-star">✳</span></div></section>
+<section class="stats">
+<div class="stat-card"><div class="stat-top"><span class="stat-icon">▤</span><span class="stat-caption">YOUR LEARNING</span></div><h3>My Subjects</h3><h2>{{ subjects|length }}</h2><p>Subjects to explore</p></div>
+<div class="stat-card"><div class="stat-top"><span class="stat-icon peach">▧</span><span class="stat-caption">YOUR SYLLABUS</span></div><h3>Study Chapters</h3><h2>{{ subjects|sum(attribute='total_chapters') }}</h2><p>Total chapters</p></div>
+<div class="stat-card"><div class="stat-top"><span class="stat-icon mint">◷</span><span class="stat-caption">TODAY'S FOCUS</span></div><h3>Study Time</h3><h2>{{ (study_minutes // 60) }}<small> hrs</small> {{ (study_minutes % 60) }}<small> min</small></h2><p>Daily target: {{ student.daily_target if student else "2" }} hrs</p></div>
+</section>
+{% if subjects %}
+<section class="modes-section">
+<div class="section-heading"><div><p class="section-kicker">YOUR LEARNING LIST</p><h2>My subjects</h2><p>Your registered subjects and chapters.</p></div><a class="text-link" href="/profile">Manage subjects ↗</a></div>
+<div class="mode-container subject-grid">{% for subject in subjects %}<div class="mode-card subject-card"><span class="subject-icon">▤</span><div><h3>{{ subject.subject_name }}</h3><p>{{ subject.total_chapters }} chapters to explore</p></div><span class="subject-arrow">↗</span></div>{% endfor %}</div>
+</section>
+{% endif %}
+<section class="modes-section">
+<div class="section-heading"><div><p class="section-kicker">PICK UP WHERE YOU LEFT OFF</p><h2>Choose your study mode</h2><p>What would you like to focus on today?</p></div></div>
+<div class="mode-container study-mode-grid">
+<div class="mode-card learner"><span class="mode-icon">✦</span><p class="mode-number">01 / LEARN</p><h3>Learner Mode</h3><p>Explore subjects, organise chapters and plan your next learning session.</p><a class="mode-link" href="/planner">Start learning <span>→</span></a></div>
+<div class="mode-card revision"><span class="mode-icon">↻</span><p class="mode-number">02 / REVISE</p><h3>Revision Mode</h3><p>Set aside focused time to revisit what you have already studied.</p><a class="mode-link" href="/revision">Start revision <span>→</span></a></div>
+<div class="mode-card quick"><span class="mode-icon">⚡</span><p class="mode-number">03 / PRACTISE</p><h3>Quick Practice</h3><p>Check your understanding with short questions and quick revision.</p><a class="mode-link" href="/practice">Try a practice <span>→</span></a></div>
+</div></section>
+<footer class="app-footer">BOARDED CLASS &nbsp;•&nbsp; YOUR PROGRESS, YOUR PACE &nbsp;•&nbsp; © 2026</footer>
+</main></div>
+{% if show_setup %}
+<div class="profile-popup-overlay"><div class="profile-popup"><div class="popup-icon">✦</div><p class="popup-tag">YOUR JOURNEY STARTS HERE</p><h2>Welcome to your study space!</h2><h3>Let's make it yours.</h3><p>Set up your student profile to organise your subjects, chapters and daily study target.</p><div class="popup-features"><p>♙ Your personal details</p><p>▤ Your subjects & chapters</p><p>◷ Your daily study target</p></div><a href="/profile" class="popup-button">Set up my profile →</a><small>Your next step starts here.</small></div></div>
+{% endif %}
+</body></html>

@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Lecture Finder | Boarded Class</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+    <aside class="sidebar">
+        <h2>Boarded Class</h2>
+        <p class="sidebar-subtitle">STUDY DASHBOARD</p>
+        <nav>
+            <a href="/dashboard">⌂ Dashboard</a>
+            <a href="/profile">♙ Student Profile</a>
+            <a href="/planner">▤ Study Planner</a>
+            <a href="/revision">◷ Revision Mode</a>
+            <a href="/practice">✎ Practice Mode</a>
+            <a href="/lectures" class="active">⌕ Lecture Finder</a>
+        </nav>
+        <div class="sidebar-bottom">
+            <p>Keep learning.</p>
+            <small>Small steps, big results.</small>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <h1>Smart Lecture Finder</h1>
+                <p>Find helpful video lectures for your topics.</p>
+            </div>
+        </header>
+
+        <section class="lecture-card">
+            <h2>Search for a Lecture</h2>
+
+            <label>Select Subject</label>
+            <select id="lectureSubject">
+                <option value="">Choose Subject</option>
+                <option value="Python">Python</option>
+                <option value="Mathematics">Mathematics</option>
+                <option value="Physics">Physics</option>
+                <option value="Computer Science">Computer Science</option>
+            </select>
+
+            <label>Enter Topic or Chapter</label>
+            <input type="text" id="lectureTopic"
+                   placeholder="e.g. Python Loops">
+
+            <button type="button" id="searchLecture">Find Lectures</button>
+
+            <div id="lectureResults">
+                <h2>Lecture Results</h2>
+                <p>Search for a topic to find relevant lectures.</p>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

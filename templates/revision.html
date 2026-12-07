@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revision Mode | Boarded Class</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+    <aside class="sidebar">
+        <h2>Boarded Class</h2>
+        <p class="sidebar-subtitle">STUDY DASHBOARD</p>
+        <nav>
+            <a href="/dashboard">⌂ Dashboard</a>
+            <a href="/profile">♙ Student Profile</a>
+            <a href="/planner">▤ Study Planner</a>
+            <a href="/revision" class="active">◷ Revision Mode</a>
+            <a href="/practice">✎ Practice Mode</a>
+            <a href="/lectures">⌕ Lecture Finder</a>
+        </nav>
+        <div class="sidebar-bottom">
+            <p>Keep learning.</p>
+            <small>Small steps, big results.</small>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <h1>Revision Mode</h1>
+                <p>Focus, revise and remember better.</p>
+            </div>
+        </header>
+
+        <section class="revision-card">
+            <h2>Start Your Revision</h2>
+
+            <label>Choose Subject</label>
+            <input type="text" id="revisionSubject" placeholder="e.g. Mathematics">
+
+            <label>Chapter / Topic</label>
+            <input type="text" id="revisionChapter" placeholder="Enter chapter name">
+
+            <h2 class="timer-heading">Focus Timer</h2>
+            <div id="timerDisplay" class="timer-display">25:00</div>
+
+            <div class="timer-buttons">
+                <button type="button" id="startTimer">Start</button>
+                <button type="button" id="pauseTimer">Pause</button>
+                <button type="button" id="resetTimer">Reset</button>
+            </div>
+
+            <button type="button" id="completeRevision">Complete Revision</button>
+        </section>
+
+        <section class="revision-card">
+            <h2>Revision History</h2>
+            <button id="clearRevisionHistory" type="button">
+    Clear All History
+</button>
+            <ul id="revisionHistory">
+                <li>No completed sessions yet.</li>
+            </ul>
+        </section>
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

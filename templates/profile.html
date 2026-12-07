@@ -1,0 +1,170 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile - Boarded Class Study Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h2>Boarded Class</h2>
+        <p class="sidebar-subtitle">STUDY DASHBOARD</p>
+
+        <nav>
+            <a href="/dashboard">⌂ Dashboard</a>
+            <a href="/profile">♙ Student Profile</a>
+            <a href="/planner">▤ Study Planner</a>
+            <a href="/revision">◷ Revision Mode</a>
+            <a href="/practice">✎ Practice Mode</a>
+            <a href="/lectures">⌕ Lecture Finder</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Keep learning.</p>
+            <small>Small steps, big results.</small>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Student Profile</h1>
+                <p>Manage your personal academic information.</p>
+            </div>
+        </header>
+
+        <div class="profile-form-card">
+
+            <h2>Personal Information</h2>
+            <p>Enter your academic details.</p>
+
+            <form method="POST" action="/profile">
+
+                <label>Student Name</label>
+                <input type="text" name="name"
+                    value="{{ student.name if student else '' }}"
+                    placeholder="Enter your full name" required>
+
+                <label>Class / Grade</label>
+                <input type="text" name="student_class"
+                    value="{{ student.student_class if student else '' }}"
+                    placeholder="e.g. Class 12" required>
+
+                <label>My Subjects</label>
+
+                <div id="subjects-container">
+
+                    {% if subjects %}
+                        {% for subject in subjects %}
+                        <div class="subject-entry">
+                            <input type="text" name="subject_name[]"
+                                value="{{ subject.subject_name }}"
+                                placeholder="Subject name" required>
+
+                            <input type="number" name="total_chapters[]"
+                                value="{{ subject.total_chapters }}"
+                                placeholder="Total chapters" min="1" required>
+
+                            <button type="button" onclick="removeSubject(this)">
+                                Remove
+                            </button>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="subject-entry">
+                            <input type="text" name="subject_name[]"
+                                placeholder="e.g. Mathematics" required>
+
+                            <input type="number" name="total_chapters[]"
+                                placeholder="Total chapters" min="1" required>
+
+                            <button type="button" onclick="removeSubject(this)">
+                                Remove
+                            </button>
+                        </div>
+                    {% endif %}
+
+                </div>
+
+                <button type="button" onclick="addSubject()">
+                    + Add Another Subject
+                </button>
+
+                <br><br>
+
+                <label>Daily Study Target</label>
+                <select name="daily_target" required>
+                    {% for hour in range(2, 9) %}
+                    <option value="{{ hour }}"
+                        {% if student and student.daily_target == hour|string %}selected{% endif %}>
+                        {{ hour }} Hours
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <br><br>
+
+                <button type="submit">Save Profile</button>
+
+            </form>
+
+            
+<form method="POST" action="/clear-profile"
+      onsubmit="return confirm('Are you sure you want to clear your student profile?');">
+
+    <button type="submit" class="clear-profile-btn">
+        Clear Profile
+    </button>
+
+</form>
+
+
+            {% if message %}
+                <p class="success-message">{{ message }}</p>
+            {% endif %}
+
+        </div>
+
+    </main>
+</div>
+
+<script>
+function addSubject() {
+    const container = document.getElementById("subjects-container");
+
+    const entry = document.createElement("div");
+    entry.className = "subject-entry";
+
+    entry.innerHTML = `
+        <input type="text" name="subject_name[]"
+            placeholder="Subject name" required>
+
+        <input type="number" name="total_chapters[]"
+            placeholder="Total chapters" min="1" required>
+
+        <button type="button" onclick="removeSubject(this)">
+            Remove
+        </button>
+    `;
+
+    container.appendChild(entry);
+}
+
+function removeSubject(button) {
+    const container = document.getElementById("subjects-container");
+
+    if (container.children.length > 1) {
+        button.parentElement.remove();
+    }
+}
+</script>
+
+</body>
+</html>

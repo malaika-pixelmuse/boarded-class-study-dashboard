@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study Planner | Boarded Class</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="app-page">
+
+<div class="dashboard">
+
+<aside class="sidebar">
+<a class="app-brand" href="/dashboard">
+<span class="brand-symbol">b.</span>
+<span>
+<strong>BOARDED CLASS STUDY DASHBOARD</strong>
+<small>YOUR STUDY SPACE</small>
+</span>
+</a>
+
+<p class="sidebar-heading">WORKSPACE</p>
+
+<nav>
+<a href="/dashboard"><span>⌂</span>Dashboard</a>
+<a href="/profile"><span>♙</span>Student Profile</a>
+<a class="active" href="/planner"><span>▤</span>Study Planner</a>
+<a href="/revision"><span>◷</span>Revision Mode</a>
+<a href="/practice"><span>✎</span>Practice Mode</a>
+<a href="/lectures"><span>⌕</span>Lecture Finder</a>
+</nav>
+
+<div class="sidebar-bottom">
+<div class="sidebar-quote">“Small steps every day lead to big results.”</div>
+<div class="sidebar-user">
+<span class="user-avatar">{{ student.name[0]|upper if student else "S" }}</span>
+<span>
+<strong>{{ student.name if student else "Your study space" }}</strong>
+<small>STUDENT</small>
+</span>
+</div>
+</div>
+</aside>
+
+<main class="main-content">
+
+<header class="topbar">
+<div>
+<p class="topbar-kicker">YOUR WORKSPACE</p>
+<h1>Study Planner</h1>
+<p class="topbar-subtitle">Plan your sessions and make every study hour count.</p>
+</div>
+
+<a class="topbar-profile" href="/profile">
+<span class="profile-icon">{{ student.name[0]|upper if student else "S" }}</span>
+<span>My profile ↗</span>
+</a>
+</header>
+
+<div class="planner-card">
+
+<p class="section-kicker">PLAN YOUR LEARNING</p>
+<h2>Create a Study Session</h2>
+<p>Organise your subjects and set your next study goal.</p>
+
+<form method="POST" action="/planner">
+
+<label>Subject</label>
+<input type="text" name="subject" placeholder="Enter subject" required>
+
+<label>Chapter</label>
+<input type="text" name="chapter" placeholder="Enter chapter" required>
+
+<label>Study Date</label>
+<input type="date" name="study_date" required>
+
+<label>Study Time</label>
+<input type="time" name="study_time" required>
+
+<label>Duration (minutes)</label>
+<input type="number" name="duration" min="1" placeholder="e.g. 30" required>
+
+<button type="submit">+ Add Study Session</button>
+
+</form>
+</div>
+
+<section class="sessions-section">
+
+<div class="section-heading">
+<div>
+<p class="section-kicker">YOUR LEARNING JOURNEY</p>
+<h2>My Study Schedule</h2>
+<p>Your planned study sessions.</p>
+</div>
+
+{% if sessions %}
+<form method="POST" action="/clear-schedule"
+onsubmit="return confirm('Are you sure you want to clear your entire schedule?');">
+<button type="submit" class="clear-schedule-btn">Clear All</button>
+</form>
+{% endif %}
+</div>
+
+{% for session in sessions %}
+
+<div class="session-card">
+
+<h3>{{ session.subject }}</h3>
+
+<p>Chapter: {{ session.chapter }}</p>
+<p>Date: {{ session.study_date }}</p>
+<p>Time: {{ session.study_time }}</p>
+<p>Duration: {{ session.duration }} minutes</p>
+
+{% if session.completed %}
+<p class="completed-label">✓ Completed</p>
+{% else %}
+<form method="POST" action="/complete-session/{{ session.id }}">
+<button type="submit">Mark as Completed</button>
+</form>
+{% endif %}
+
+<form method="POST"
+action="/delete-session/{{ session.id }}"
+onsubmit="return confirm('Delete this study session?');">
+<button type="submit" class="delete-session-btn">Delete Session</button>
+</form>
+
+</div>
+
+{% else %}
+<p class="empty-message">No study sessions planned yet. Add your first session!</p>
+{% endfor %}
+
+</section>
+
+<footer class="app-footer">
+BOARDED CLASS &nbsp;•&nbsp; YOUR PROGRESS, YOUR PACE &nbsp;•&nbsp; © 2026
+</footer>
+
+</main>
+</div>
+</body>
+</html>

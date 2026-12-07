@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boarded Class | Study Smarter</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:'DM Sans',sans-serif;
+background:
+radial-gradient(circle at 80% 20%,#e8dffa,transparent 30%),
+radial-gradient(circle at 10% 80%,#f8e4e3,transparent 28%),
+#faf9fd;
+color:#302b45;
+min-height:100vh;
+}
+.container{max-width:1250px;margin:auto;padding:0 6%}
+nav{
+height:85px;display:flex;align-items:center;
+justify-content:space-between;border-bottom:1px solid #eae5f0;
+}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:2px}
+.logo-icon{
+background:linear-gradient(140deg,#a393d1,#6c5ba8);
+color:white;width:43px;height:43px;border-radius:13px;
+display:grid;place-items:center;font-size:25px;
+box-shadow:0 8px 20px #7666b233;
+}
+.nav-note{font-size:10px;letter-spacing:3px;color:#9991aa;font-weight:700}
+
+.hero{
+display:grid;grid-template-columns:1fr 1.1fr;
+align-items:center;gap:30px;padding:55px 0 45px;
+}
+.eyebrow{font-size:11px;letter-spacing:2px;color:#8979b7;font-weight:700}
+.hero h1{
+font:800 clamp(43px,5.5vw,70px)/1.1 Manrope,sans-serif;
+letter-spacing:-3px;margin:22px 0;
+}
+.hero h1 span{color:#8977bd}
+.description{color:#858094;line-height:1.9;font-size:15px;max-width:430px}
+.cta{
+display:inline-flex;gap:25px;align-items:center;
+margin-top:28px;padding:15px 23px;border-radius:12px;
+background:#7564b1;color:white;text-decoration:none;
+font-weight:700;box-shadow:0 10px 22px #7564b133;
+transition:.25s;
+}
+.cta:hover{transform:translateY(-4px);background:#5f4e9c}
+.footnote{margin-top:23px;color:#9690a2;font-size:12px}
+
+/* Illustration */
+.art{
+height:460px;position:relative;display:grid;place-items:center;
+}
+.glow{
+position:absolute;width:390px;height:350px;border-radius:50%;
+background:radial-gradient(#e6daf7,#f6e8ed,transparent 72%);
+}
+.orbit{
+position:absolute;width:440px;height:310px;
+border:1px dashed #a895c866;border-radius:50%;
+transform:rotate(-20deg);
+}
+.book{
+position:absolute;width:225px;height:165px;
+top:125px;left:50%;transform:translateX(-50%) rotate(-5deg);
+border-radius:12px;background:linear-gradient(135deg,#9583c5,#655596);
+color:white;padding:25px;
+box-shadow:0 25px 35px #58467735;
+animation:book 5s ease-in-out infinite;
+z-index:2;
+}
+.book h2{font:800 24px/1.1 Manrope;margin-top:15px;letter-spacing:2px}
+.book span{font-size:25px;color:#f7d8c7}
+.book:after{
+content:"";position:absolute;bottom:-9px;left:8px;
+width:210px;height:9px;border-radius:0 0 8px 8px;
+background:repeating-linear-gradient(#fff,#eee 2px,#ddd 3px);
+}
+.book-back{
+position:absolute;top:150px;left:50%;
+width:230px;height:145px;border-radius:12px;
+background:#d8a6a5;transform:translateX(-50%) rotate(7deg);
+}
+.book-middle{
+position:absolute;top:140px;left:50%;
+width:230px;height:150px;border-radius:12px;
+background:#b9acd9;transform:translateX(-50%) rotate(-8deg);
+}
+.note{
+position:absolute;background:#fff;border:1px solid white;
+padding:14px;border-radius:13px;
+box-shadow:0 12px 30px #574b7020;
+z-index:4;animation:float 5s ease-in-out infinite;
+}
+.note strong{display:block;font-size:10px;color:#645b78;letter-spacing:1px}
+.note small{display:block;color:#a39bab;margin-top:6px;font-size:9px}
+.note-one{left:0;top:80px}
+.note-two{right:0;top:230px;animation-delay:-2s}
+.note-three{
+right:5%;bottom:25px;background:#fff2d9;
+transform:rotate(5deg);animation-delay:-1s;
+}
+.note-three strong{font-size:15px;color:#65566a}
+.spark{
+position:absolute;color:#a08bc8;font-size:30px;
+animation:twinkle 3s infinite;
+}
+.s1{top:35px;right:20%}
+.s2{left:12%;bottom:75px;color:#d19b9d}
+.s3{right:10%;bottom:115px}
+.pencil{
+position:absolute;width:10px;height:110px;
+border-radius:10px;background:linear-gradient(90deg,#d7a1a4,#f2c8bd);
+right:16%;top:35px;transform:rotate(35deg);
+}
+.plant{position:absolute;bottom:18px;left:17%;font-size:55px;transform:rotate(-12deg)}
+.chip{
+position:absolute;left:4%;bottom:30px;background:#fff;
+padding:12px 15px;border-radius:12px;
+box-shadow:0 10px 25px #574b7018;
+z-index:5;color:#817693;font-size:10px;
+}
+.chip b{color:#6f619a}
+.features{
+display:grid;grid-template-columns:repeat(3,1fr);
+gap:20px;border-top:1px solid #e9e4ef;
+padding:25px 0 20px;
+}
+.feature{display:grid;grid-template-columns:35px 1fr;align-items:center}
+.feature span{grid-row:span 2;color:#a291c7;font-weight:800}
+.feature strong{font-size:12px;color:#5b536e}
+.feature small{font-size:10px;color:#a19aaa;margin-top:4px}
+footer{text-align:center;padding:20px;color:#aaa2b4;font-size:9px;letter-spacing:2px}
+
+@keyframes float{
+0%,100%{translate:0 0}
+50%{translate:0 -12px}
+}
+@keyframes book{
+0%,100%{translate:0 0;rotate:-1deg}
+50%{translate:0 -12px;rotate:1deg}
+}
+@keyframes twinkle{
+0%,100%{opacity:.5;scale:.8}
+50%{opacity:1;scale:1.2}
+}
+
+@media(max-width:850px){
+.hero{grid-template-columns:1fr}
+.art{height:420px}
+}
+@media(max-width:550px){
+.container{padding:0 5%}
+nav{height:70px}
+.nav-note{display:none}
+.hero h1{font-size:46px}
+.art{transform:scale(.85);margin:-20px 0;height:360px}
+.features{grid-template-columns:1fr;gap:15px}
+}
+@media(prefers-reduced-motion:reduce){
+*{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<nav>
+<div class="logo">
+<div class="logo-icon">b.</div>
+<div>BOARDED <span style="color:#9687bd">CLASS</span></div>
+</div>
+<div class="nav-note">YOUR PERSONAL STUDY SPACE</div>
+</nav>
+
+<section class="hero">
+
+<div>
+<p class="eyebrow">✦ &nbsp; A BETTER WAY TO STUDY</p>
+
+<h1>Make every<br><span>study session</span><br>count.</h1>
+
+<p class="description">
+Plan your learning, stay consistent, and see your progress
+come to life — all in one calm, organised space.
+</p>
+
+<a class="cta" href="/dashboard?setup=1">
+Get started <span>→</span>
+</a>
+
+<p class="footnote">✓ &nbsp; Your goals. Your pace. Your progress.</p>
+</div>
+
+<div class="art">
+
+<div class="glow"></div>
+<div class="orbit"></div>
+
+<div class="book-back"></div>
+<div class="book-middle"></div>
+
+<div class="book">
+<span>✦</span>
+<h2>MAKE<br>IT<br>HAPPEN.</h2>
+</div>
+
+<div class="note note-one">
+<strong>◷ &nbsp; FOCUS TIME</strong>
+<small>One step at a time.</small>
+</div>
+
+<div class="note note-two">
+<strong>✎ &nbsp; YOUR NOTES</strong>
+<small>Ideas live here.</small>
+</div>
+
+<div class="note note-three">
+<small>✧ TODAY'S REMINDER</small>
+<strong>You've got this ♡</strong>
+</div>
+
+<div class="chip">✦ &nbsp; <b>72% progress</b></div>
+
+<div class="pencil"></div>
+<div class="plant">♧</div>
+
+<div class="spark s1">✳</div>
+<div class="spark s2">✦</div>
+<div class="spark s3">✧</div>
+
+</div>
+</section>
+
+<section class="features">
+<div class="feature">
+<span>01</span>
+<strong>Plan with purpose</strong>
+<small>Organise your study sessions</small>
+</div>
+<div class="feature">
+<span>02</span>
+<strong>Learn at your pace</strong>
+<small>Find your next learning step</small>
+</div>
+<div class="feature">
+<span>03</span>
+<strong>See your progress</strong>
+<small>Celebrate completed sessions</small>
+</div>
+</section>
+
+<footer>
+BOARDED CLASS &nbsp; • &nbsp; MADE FOR YOUR NEXT BIG STEP
+</footer>
+
+</div>
+</body>
+</html>

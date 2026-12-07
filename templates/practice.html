@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice Mode | Boarded Class</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+    <aside class="sidebar">
+        <h2>Boarded Class</h2>
+        <p class="sidebar-subtitle">STUDY DASHBOARD</p>
+        <nav>
+            <a href="/dashboard">⌂ Dashboard</a>
+            <a href="/profile">♙ Student Profile</a>
+            <a href="/planner">▤ Study Planner</a>
+            <a href="/revision">◷ Revision Mode</a>
+            <a href="/practice" class="active">✎ Practice Mode</a>
+            <a href="/lectures">⌕ Lecture Finder</a>
+        </nav>
+        <div class="sidebar-bottom">
+            <p>Keep learning.</p>
+            <small>Small steps, big results.</small>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <h1>Practice Mode</h1>
+                <p>Test your knowledge and improve your skills.</p>
+            </div>
+        </header>
+
+        <section class="practice-card">
+            <h2>Choose Your Subject</h2>
+            <select id="practiceSubject">
+                <option value="">Select Subject</option>
+                <option value="Python">Python</option>
+                <option value="Mathematics">Mathematics</option>
+                <option value="Physics">Physics</option>
+                <option value="Computer Science">Computer Science</option>
+            </select>
+
+            <h2>Multiple Choice Questions</h2>
+
+            <div class="question-box">
+                <p>1. Which keyword is used to define a function in Python?</p>
+                <label><input type="radio" name="q1" value="a"> function</label>
+                <label><input type="radio" name="q1" value="b"> def</label>
+                <label><input type="radio" name="q1" value="c"> define</label>
+            </div>
+
+            <div class="question-box">
+                <p>2. Which data type stores True or False?</p>
+                <label><input type="radio" name="q2" value="a"> String</label>
+                <label><input type="radio" name="q2" value="b"> Integer</label>
+                <label><input type="radio" name="q2" value="c"> Boolean</label>
+            </div>
+
+            <h2>Fill in the Blanks</h2>
+
+            <div class="question-box">
+                <p>3. Python uses ______ to display output.</p>
+                <input type="text" id="blank1" placeholder="Your answer">
+            </div>
+
+            <button type="button" id="submitPractice">Submit Answers</button>
+
+            <div id="practiceResult"></div>
+        </section>
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
